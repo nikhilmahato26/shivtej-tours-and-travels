@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette */
+  --color-navy: #0f213e;
+  --color-navy-dark: #091529;
+  --color-navy-light: #1a345c;
+  --color-saffron: #d96416;
+  --color-saffron-hover: #c0540e;
+  --color-saffron-soft: #fff3eb;
+  --color-ivory: #faf8f3;
+  --color-ivory-deep: #f2ede3;
+  --color-gold: #c49a45;
+  --color-gold-light: #e7d4a5;
+  --color-charcoal: #1f2630;
+  --color-slate-muted: #525d6b;
+  --color-sand-border: #e5ded0;
+
+  /* Typography */
+  --font-display: "Manrope", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Manrope", system-ui, -apple-system, sans-serif;
+
+  /* Elevation */
+  --shadow-card: 0 8px 30px -12px rgba(15, 33, 62, 0.1);
+  --shadow-card-hover: 0 20px 45px -16px rgba(15, 33, 62, 0.18);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a,
+  select,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle route grid pattern for background accents */
+.bg-route-pattern {
+  background-image: radial-gradient(rgba(196, 154, 69, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
