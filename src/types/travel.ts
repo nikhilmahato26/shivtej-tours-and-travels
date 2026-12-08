@@ -46,22 +46,23 @@ export interface PilgrimageDestination {
   imageAlt: string;
 }
 
+export type FleetImageKey =
+  | 'dzire'
+  | 'ertiga'
+  | 'crysta'
+  | 'cruiser'
+  | 'tempoTraveller'
+  | 'urbania'
+  | 'bus';
+
 export interface VehicleOption {
   id: string;
   name: string;
-  imageKey:
-    | 'dzire'
-    | 'aura'
-    | 'ertiga'
-    | 'carens'
-    | 'cruiser'
-    | 'crysta'
-    | 'hycross'
-    | 'fortuner'
-    | 'tempoTraveller'
-    | 'bus';
+  modelSubtitle?: string;
+  imageKey: FleetImageKey;
   imageAlt: string;
-  capacityLabel?: string;
+  capacityLabel: string;
+  acLabel: string;
 }
 
 export interface VehicleCategory {
@@ -74,13 +75,13 @@ export interface VehicleCategory {
 }
 
 export type VehiclePreferenceOption =
-  | 'Sedan'
-  | 'SUV'
-  | 'SUV / MUV'
-  | 'MUV'
-  | 'Premium SUV'
-  | 'Tempo Traveller (10–26 Seater)'
-  | 'Bus'
+  | 'Sedan 4+1 (Swift Dzire / Similar) – A/c & Non A/c'
+  | 'SUV 6+1 (Maruti Ertiga / Similar) – A/c & Non A/c'
+  | 'MUV 6+1 (Innova Crysta / Similar) – A/c & Non A/c'
+  | 'Force Cruiser 12+1 – A/c & Non A/c'
+  | 'Tempo Traveller 13-26 Seater – A/c & Non A/c'
+  | 'Force Urbania 16+1 Seater – A/c'
+  | 'Bus / Coach 30-50 Seater – A/c & Non A/c'
   | 'Any Suitable Vehicle';
 
 export type TripTypeOption =

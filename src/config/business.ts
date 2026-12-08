@@ -1,3 +1,4 @@
+import { SITE_MEDIA } from '@/data/media';
 import type { TravelEnquiryInput } from '@/types/travel';
 
 export interface BusinessConfig {
@@ -18,12 +19,6 @@ export interface BusinessConfig {
   canonicalUrlPlaceholder: string;
   googleMapsUrl: string;
   googleMapsEmbedUrl: string;
-  /**
-   * Temporary brand identity setup:
-   * When the official business logo file is ready, place it in `public/` or import it
-   * and set `logoSrc` to its URL/path. BrandLogo will automatically swap from the
-   * temporary travel-inspired icon + text identity to the official logo asset.
-   */
   branding: {
     logoSrc: string | null;
     logoAlt: string;
@@ -67,9 +62,9 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
   googleMapsEmbedUrl: `https://maps.google.com/maps?q=${mapsQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`,
   branding: {
-    logoSrc: null,
-    logoAlt: 'ShivTej Tours and Travels',
-    isTemporaryIdentity: true,
+    logoSrc: SITE_MEDIA.shivtejLogo,
+    logoAlt: 'ShivTej Tours and Travels official logo',
+    isTemporaryIdentity: false,
   },
   seo: {
     title:
@@ -86,6 +81,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
       'Solapur to Pune outstation car',
       'Solapur to Hyderabad travel service',
       'Solapur to Kolhapur travels',
+      'Force Urbania rental Solapur',
       'Tempo Traveller Solapur',
       'Innova Crysta rental Solapur',
       'Pilgrimage tours from Solapur',
@@ -109,12 +105,10 @@ export function buildRouteWhatsAppMessage(destination: string): string {
 
 export function buildVehicleWhatsAppMessage(
   vehicleLabel: string,
-  categoryName?: string,
+  details?: string,
 ): string {
-  if (categoryName && categoryName !== vehicleLabel) {
-    return `Hello ShivTej Tours and Travels, I would like to enquire about ${vehicleLabel} (${categoryName}) for an upcoming trip. Please share the available travel options.`;
-  }
-  return `Hello ShivTej Tours and Travels, I would like to enquire about ${vehicleLabel} for an upcoming trip. Please share the available travel options.`;
+  const detailText = details ? ` (${details})` : '';
+  return `Hello ShivTej Tours and Travels, I would like to enquire about ${vehicleLabel}${detailText} for an upcoming trip. Please share the available travel options.`;
 }
 
 export function buildEnquiryFormWhatsAppMessage(data: TravelEnquiryInput): string {

@@ -1,3 +1,4 @@
+import shivtejLogo from '@/assets/images/shivtej-logo.webp';
 import heroHighway from '@/assets/images/hero-highway.webp';
 import aboutRoadtrip from '@/assets/images/about-roadtrip.webp';
 
@@ -11,17 +12,15 @@ import destHyderabad from '@/assets/images/dest-hyderabad.webp';
 import destAllIndia from '@/assets/images/dest-all-india.webp';
 
 import fleetDzire from '@/assets/images/fleet-sedan-dzire.webp';
-import fleetAura from '@/assets/images/fleet-sedan-aura.webp';
 import fleetErtiga from '@/assets/images/fleet-suv-ertiga.webp';
-import fleetCarens from '@/assets/images/fleet-suv-carens.webp';
-import fleetCruiser from '@/assets/images/fleet-cruiser.webp';
 import fleetCrysta from '@/assets/images/fleet-muv-crysta.webp';
-import fleetHycross from '@/assets/images/fleet-muv-hycross.webp';
-import fleetFortuner from '@/assets/images/fleet-fortuner.webp';
+import fleetCruiser from '@/assets/images/fleet-cruiser.webp';
 import fleetTempoTraveller from '@/assets/images/fleet-tempo-traveller.webp';
+import fleetUrbania from '@/assets/images/fleet-urbania.webp';
 import fleetBus from '@/assets/images/fleet-bus.webp';
 
 export const SITE_MEDIA = {
+  shivtejLogo,
   heroHighway,
   aboutRoadtrip,
   destinations: {
@@ -36,14 +35,11 @@ export const SITE_MEDIA = {
   },
   fleet: {
     dzire: fleetDzire,
-    aura: fleetAura,
     ertiga: fleetErtiga,
-    carens: fleetCarens,
-    cruiser: fleetCruiser,
     crysta: fleetCrysta,
-    hycross: fleetHycross,
-    fortuner: fleetFortuner,
+    cruiser: fleetCruiser,
     tempoTraveller: fleetTempoTraveller,
+    urbania: fleetUrbania,
     bus: fleetBus,
   },
 } as const;

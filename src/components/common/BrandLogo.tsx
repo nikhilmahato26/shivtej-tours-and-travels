@@ -8,9 +8,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Temporary text-based brand identity with a minimal travel-inspired icon.
- * Does not represent an official registered logo. To swap in the official logo
- * later, set `BUSINESS_CONFIG.branding.logoSrc` in `src/config/business.ts`.
+ * Displays the official business logo configured in `BUSINESS_CONFIG.branding.logoSrc`,
+ * paired with the ShivTej Tours and Travels wordmark.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'light',
@@ -22,19 +21,37 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   if (branding.logoSrc) {
     return (
-      <span className={`inline-flex items-center gap-3 ${className}`}>
-        <img
-          src={branding.logoSrc}
-          alt={branding.logoAlt || name}
-          className="h-10 w-auto object-contain"
-        />
+      <span className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`}>
+        <span
+          className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-xs ${
+            isDarkBg
+              ? 'h-12 w-12 border border-gold/50 p-0.5'
+              : 'h-11 w-11 border border-gold/40 p-0.5 sm:h-12 sm:w-12'
+          }`}
+        >
+          <img
+            src={branding.logoSrc}
+            alt={branding.logoAlt || name}
+            className="h-full w-full rounded-lg object-contain"
+          />
+        </span>
+
         {!compact && (
-          <span
-            className={`font-display text-sm font-extrabold tracking-wide sm:text-base ${
-              isDarkBg ? 'text-ivory' : 'text-navy'
-            }`}
-          >
-            {wordmarkUpper}
+          <span className="flex flex-col leading-none">
+            <span
+              className={`font-display text-xs font-extrabold tracking-[0.05em] sm:text-sm md:text-[15px] ${
+                isDarkBg ? 'text-ivory' : 'text-navy'
+              }`}
+            >
+              {wordmarkUpper}
+            </span>
+            <span
+              className={`mt-1 text-[10px] font-medium tracking-[0.14em] uppercase ${
+                isDarkBg ? 'text-gold-light/90' : 'text-slate-muted'
+              }`}
+            >
+              Solapur · Tours &amp; Car Rentals
+            </span>
           </span>
         )}
       </span>
@@ -57,7 +74,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Minimal road-horizon arc */}
           <path
             d="M6 25.5C10.5 18 16.5 14 23.5 12C26 11.3 28.5 11 30.5 11"
             stroke="#D96416"

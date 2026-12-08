@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             </div>
           </div>
 
-          {/* Popular Routes + Vehicle Categories */}
+          {/* Popular Routes + Fleet Categories */}
           <div className="grid grid-cols-2 gap-8 lg:col-span-4">
             <div>
               <h3 className="font-display text-sm font-bold tracking-wider text-gold-light uppercase">
@@ -138,21 +138,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
 
             <div>
               <h3 className="font-display text-sm font-bold tracking-wider text-gold-light uppercase">
-                Vehicle Categories
+                Our Fleet
               </h3>
               <ul className="mt-4 space-y-2 text-sm text-ivory/80">
-                {VEHICLE_CATEGORIES.map((category) => (
-                  <li key={category.id}>
-                    <a
-                      href="#fleet"
-                      onClick={(e) => handleSectionLink(e, 'fleet', '/fleet')}
-                      className="transition-colors hover:text-saffron"
-                    >
-                      {category.categoryName}
-                      {category.badgeText ? ` (${category.badgeText})` : ''}
-                    </a>
-                  </li>
-                ))}
+                {VEHICLE_CATEGORIES.map((category) => {
+                  const vehicle = category.vehicles[0];
+                  return (
+                    <li key={category.id}>
+                      <a
+                        href="#fleet"
+                        onClick={(e) => handleSectionLink(e, 'fleet', '/fleet')}
+                        className="transition-colors hover:text-saffron"
+                      >
+                        {category.categoryName} ({vehicle.capacityLabel})
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
