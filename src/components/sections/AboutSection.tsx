@@ -28,6 +28,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   src={SITE_MEDIA.aboutRoadtrip}
                   alt="Family road trip overlooking scenic Maharashtra hills in golden hour sunlight"
                   loading="lazy"
+                  decoding="async"
                   className="aspect-4/3 w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
                 />
               </div>

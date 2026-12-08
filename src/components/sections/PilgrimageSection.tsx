@@ -58,6 +58,7 @@ export const PilgrimageSection: React.FC<PilgrimageSectionProps> = ({
                       src={SITE_MEDIA.destinations[dest.imageKey]}
                       alt={dest.imageAlt}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     <div

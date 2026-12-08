@@ -128,6 +128,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                         src={SITE_MEDIA.fleet[flagshipVehicle.imageKey]}
                         alt={flagshipVehicle.imageAlt}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute top-3.5 left-3.5 rounded-full border border-white/25 bg-navy/90 px-3 py-1 text-[11px] font-bold tracking-wider text-gold-light uppercase backdrop-blur-xs">
