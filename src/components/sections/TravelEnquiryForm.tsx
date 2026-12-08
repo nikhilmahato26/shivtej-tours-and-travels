@@ -24,8 +24,6 @@ import type {
   TripTypeOption,
   VehiclePreferenceOption,
 } from '@/types/travel';
-import { SectionHeader } from '@/components/common/SectionHeader';
-import { RevealBlock } from '@/components/common/MotionPrimitives';
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
 
 const vehicleEnumValues = VEHICLE_PREFERENCE_OPTIONS as unknown as [
@@ -173,508 +171,502 @@ export const TravelEnquiryForm: React.FC<TravelEnquiryFormProps> = ({
   };
 
   const inputBaseClass =
-    'mt-1.5 w-full rounded-xl border border-sand-border bg-ivory/50 px-4 py-3 text-sm text-charcoal placeholder:text-slate-muted/70 transition-colors focus:border-navy focus:bg-white focus:outline-hidden';
+    'mt-1 w-full rounded-xl border border-sand-border bg-ivory-deep/50 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate-muted/75 transition-colors focus:border-navy focus:bg-white focus:outline-hidden';
   const inputErrorClass =
     'border-red-600 bg-red-50/40 focus:border-red-700';
 
   return (
-    <section
+    <div
       id="enquiry-form"
-      aria-labelledby="enquiry-heading"
-      className="bg-ivory py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 rounded-3xl border border-gold-border bg-white p-5 shadow-(--shadow-card) sm:p-7"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Book Your Journey"
-          headingId="enquiry-heading"
-          title="Where Would You Like to Travel?"
-          subtitle="Share your journey details below to prepare a structured travel enquiry directly with ShivTej Tours and Travels on WhatsApp."
-        />
+      <div className="text-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-border bg-cream px-3.5 py-1 text-[11px] font-extrabold tracking-widest text-crimson uppercase">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-crimson" />
+          <span>Book Your Journey</span>
+        </span>
 
-        <RevealBlock className="mt-10 rounded-3xl border border-sand-border bg-white p-6 shadow-(--shadow-card) sm:p-10">
-          {/* Accessible Error Summary */}
-          {errorEntries.length > 0 && (
-            <div
-              ref={errorSummaryRef}
-              role="alert"
-              tabIndex={-1}
-              aria-labelledby="form-error-summary-title"
-              className="mb-7 rounded-2xl border border-red-300 bg-red-50 p-4 text-red-900 focus:outline-hidden"
-            >
-              <div className="flex items-start gap-3">
-                <AlertCircle
-                  className="mt-0.5 h-5 w-5 shrink-0 text-red-700"
-                  aria-hidden="true"
-                />
-                <div>
-                  <h3
-                    id="form-error-summary-title"
-                    className="font-display text-sm font-bold text-red-900"
-                  >
-                    Please review the following fields before submitting:
-                  </h3>
-                  <ul className="mt-1.5 list-inside list-disc space-y-1 text-xs text-red-800">
-                    {errorEntries.map(([field, err]) => (
-                      <li key={field}>
-                        <a
-                          href={`#field-${field}`}
-                          className="underline hover:text-red-950"
-                        >
-                          {err?.message}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          )}
+        <h3 className="mt-3 font-display text-2xl font-extrabold text-navy sm:text-[1.75rem]">
+          Where Would You Like to Travel?
+        </h3>
 
-          {/* Redirect Confirmation Banner */}
-          {submittedUrl && (
-            <div
-              role="status"
-              aria-live="polite"
-              className="mb-7 rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-emerald-950"
-            >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    className="mt-0.5 h-6 w-6 shrink-0 text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 className="font-display text-base font-bold text-emerald-950">
-                      Redirecting you to WhatsApp
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-emerald-900">
-                      Your travel enquiry message for{' '}
-                      <strong>{BUSINESS_CONFIG.name}</strong> has been prepared
-                      and opened in WhatsApp ({BUSINESS_CONFIG.phoneDisplay}). If
-                      WhatsApp did not open automatically, click the button
-                      beside this notice.
-                    </p>
-                    <p className="mt-1.5 text-xs text-emerald-800">
-                      Note: Sending an enquiry does not automatically confirm a
-                      booking, and form entries are not stored on a server.
-                    </p>
-                  </div>
-                </div>
-
-                <a
-                  href={submittedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#187A45] px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#146539]"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Open WhatsApp</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          )}
-
-          <form
-            onSubmit={handleSubmit(onValidSubmit, onInvalid)}
-            noValidate
-            className="space-y-6"
-          >
-            {/* Row 1: Full Name + Phone Number */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="field-fullName"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Full Name <span className="text-saffron">*</span>
-                </label>
-                <input
-                  id="field-fullName"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Enter your full name"
-                  aria-invalid={Boolean(errors.fullName)}
-                  aria-describedby={
-                    errors.fullName ? 'error-fullName' : undefined
-                  }
-                  className={`${inputBaseClass} ${
-                    errors.fullName ? inputErrorClass : ''
-                  }`}
-                  {...register('fullName')}
-                />
-                {errors.fullName && (
-                  <p
-                    id="error-fullName"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.fullName.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-phoneNumber"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Phone Number <span className="text-saffron">*</span>
-                </label>
-                <div className="relative">
-                  <Phone
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-muted"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="field-phoneNumber"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder="+91 98XXXXXXXX"
-                    aria-invalid={Boolean(errors.phoneNumber)}
-                    aria-describedby={
-                      errors.phoneNumber ? 'error-phoneNumber' : undefined
-                    }
-                    className={`${inputBaseClass} pl-10 ${
-                      errors.phoneNumber ? inputErrorClass : ''
-                    }`}
-                    {...register('phoneNumber')}
-                  />
-                </div>
-                {errors.phoneNumber && (
-                  <p
-                    id="error-phoneNumber"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.phoneNumber.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Row 2: Pickup Location + Destination */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="field-pickupLocation"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Pickup Location <span className="text-saffron">*</span>
-                </label>
-                <div className="relative">
-                  <MapPin
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-saffron"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="field-pickupLocation"
-                    type="text"
-                    placeholder="Solapur"
-                    aria-invalid={Boolean(errors.pickupLocation)}
-                    aria-describedby={
-                      errors.pickupLocation ? 'error-pickupLocation' : undefined
-                    }
-                    className={`${inputBaseClass} pl-10 ${
-                      errors.pickupLocation ? inputErrorClass : ''
-                    }`}
-                    {...register('pickupLocation')}
-                  />
-                </div>
-                {errors.pickupLocation && (
-                  <p
-                    id="error-pickupLocation"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.pickupLocation.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-destination"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Destination <span className="text-saffron">*</span>
-                </label>
-                <input
-                  id="field-destination"
-                  type="text"
-                  placeholder="e.g., Akkalkot, Tuljapur, Pune, Hyderabad"
-                  aria-invalid={Boolean(errors.destination)}
-                  aria-describedby={
-                    errors.destination ? 'error-destination' : undefined
-                  }
-                  className={`${inputBaseClass} ${
-                    errors.destination ? inputErrorClass : ''
-                  }`}
-                  {...register('destination')}
-                />
-                {errors.destination && (
-                  <p
-                    id="error-destination"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.destination.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Row 3: Journey Date + Return Date */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="field-journeyDate"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Journey Date <span className="text-saffron">*</span>
-                </label>
-                <div className="relative">
-                  <Calendar
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-muted"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="field-journeyDate"
-                    type="date"
-                    min={todayIso}
-                    aria-invalid={Boolean(errors.journeyDate)}
-                    aria-describedby={
-                      errors.journeyDate ? 'error-journeyDate' : undefined
-                    }
-                    className={`${inputBaseClass} pl-10 ${
-                      errors.journeyDate ? inputErrorClass : ''
-                    }`}
-                    {...register('journeyDate')}
-                  />
-                </div>
-                {errors.journeyDate && (
-                  <p
-                    id="error-journeyDate"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.journeyDate.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-returnDate"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Return Date{' '}
-                  <span className="text-xs font-normal text-slate-muted">
-                    (Optional)
-                  </span>
-                </label>
-                <div className="relative">
-                  <Calendar
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-muted"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="field-returnDate"
-                    type="date"
-                    min={watchedJourneyDate || todayIso}
-                    aria-invalid={Boolean(errors.returnDate)}
-                    aria-describedby={
-                      errors.returnDate ? 'error-returnDate' : undefined
-                    }
-                    className={`${inputBaseClass} pl-10 ${
-                      errors.returnDate ? inputErrorClass : ''
-                    }`}
-                    {...register('returnDate')}
-                  />
-                </div>
-                {errors.returnDate && (
-                  <p
-                    id="error-returnDate"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.returnDate.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Row 4: Vehicle Preference + Number of Passengers + Trip Type */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-              <div>
-                <label
-                  htmlFor="field-vehiclePreference"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Vehicle Preference <span className="text-saffron">*</span>
-                </label>
-                <select
-                  id="field-vehiclePreference"
-                  aria-invalid={Boolean(errors.vehiclePreference)}
-                  aria-describedby={
-                    errors.vehiclePreference
-                      ? 'error-vehiclePreference'
-                      : undefined
-                  }
-                  className={`${inputBaseClass} ${
-                    errors.vehiclePreference ? inputErrorClass : ''
-                  }`}
-                  {...register('vehiclePreference')}
-                >
-                  {VEHICLE_PREFERENCE_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-                {errors.vehiclePreference && (
-                  <p
-                    id="error-vehiclePreference"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.vehiclePreference.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-passengerCount"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Number of Passengers <span className="text-saffron">*</span>
-                </label>
-                <div className="relative">
-                  <Users
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-muted"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="field-passengerCount"
-                    type="number"
-                    min={1}
-                    max={100}
-                    inputMode="numeric"
-                    aria-invalid={Boolean(errors.passengerCount)}
-                    aria-describedby={
-                      errors.passengerCount ? 'error-passengerCount' : undefined
-                    }
-                    className={`${inputBaseClass} pl-10 ${
-                      errors.passengerCount ? inputErrorClass : ''
-                    }`}
-                    {...register('passengerCount')}
-                  />
-                </div>
-                {errors.passengerCount && (
-                  <p
-                    id="error-passengerCount"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.passengerCount.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-tripType"
-                  className="block text-sm font-semibold text-navy"
-                >
-                  Trip Type <span className="text-saffron">*</span>
-                </label>
-                <select
-                  id="field-tripType"
-                  aria-invalid={Boolean(errors.tripType)}
-                  aria-describedby={
-                    errors.tripType ? 'error-tripType' : undefined
-                  }
-                  className={`${inputBaseClass} ${
-                    errors.tripType ? inputErrorClass : ''
-                  }`}
-                  {...register('tripType')}
-                >
-                  {TRIP_TYPE_OPTIONS.map((typeOption) => (
-                    <option key={typeOption} value={typeOption}>
-                      {typeOption}
-                    </option>
-                  ))}
-                </select>
-                {errors.tripType && (
-                  <p
-                    id="error-tripType"
-                    role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-700"
-                  >
-                    {errors.tripType.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Additional Requirements */}
-            <div>
-              <label
-                htmlFor="field-additionalRequirements"
-                className="block text-sm font-semibold text-navy"
-              >
-                Additional Requirements{' '}
-                <span className="text-xs font-normal text-slate-muted">
-                  (Optional)
-                </span>
-              </label>
-              <textarea
-                id="field-additionalRequirements"
-                rows={3}
-                placeholder="Share pickup timing, multi-stop pilgrimage route notes, luggage details, or specific vehicle preferences..."
-                aria-invalid={Boolean(errors.additionalRequirements)}
-                aria-describedby={
-                  errors.additionalRequirements
-                    ? 'error-additionalRequirements'
-                    : undefined
-                }
-                className={`${inputBaseClass} resize-y ${
-                  errors.additionalRequirements ? inputErrorClass : ''
-                }`}
-                {...register('additionalRequirements')}
-              />
-              {errors.additionalRequirements && (
-                <p
-                  id="error-additionalRequirements"
-                  role="alert"
-                  className="mt-1.5 text-xs font-medium text-red-700"
-                >
-                  {errors.additionalRequirements.message}
-                </p>
-              )}
-            </div>
-
-            {/* Submit Bar */}
-            <div className="flex flex-col items-start justify-between gap-4 border-t border-sand-border pt-6 sm:flex-row sm:items-center">
-              <p className="text-xs leading-relaxed text-slate-muted">
-                Clicking submit sends your enquiry details directly to WhatsApp (
-                {BUSINESS_CONFIG.phoneDisplay}). Enquiries are not automatically
-                confirmed bookings.
-              </p>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-saffron px-7 py-3.5 text-base font-bold text-white shadow-md transition-all hover:bg-saffron-hover hover:shadow-lg disabled:opacity-60 sm:w-auto"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                <span>Send Enquiry via WhatsApp</span>
-              </button>
-            </div>
-          </form>
-        </RevealBlock>
+        <p className="mx-auto mt-1.5 max-w-lg text-xs leading-relaxed text-slate-muted sm:text-sm">
+          Share your journey details below to prepare a structured travel
+          enquiry directly with ShivTej Tours and Travels on WhatsApp.
+        </p>
       </div>
-    </section>
+
+      {/* Accessible Error Summary */}
+      {errorEntries.length > 0 && (
+        <div
+          ref={errorSummaryRef}
+          role="alert"
+          tabIndex={-1}
+          aria-labelledby="form-error-summary-title"
+          className="mt-5 rounded-2xl border border-red-300 bg-red-50 p-4 text-red-900 focus:outline-hidden"
+        >
+          <div className="flex items-start gap-3">
+            <AlertCircle
+              className="mt-0.5 h-5 w-5 shrink-0 text-red-700"
+              aria-hidden="true"
+            />
+            <div>
+              <h4
+                id="form-error-summary-title"
+                className="font-display text-sm font-bold text-red-900"
+              >
+                Please review the following fields before submitting:
+              </h4>
+              <ul className="mt-1 list-inside list-disc space-y-0.5 text-xs text-red-800">
+                {errorEntries.map(([field, err]) => (
+                  <li key={field}>
+                    <a
+                      href={`#field-${field}`}
+                      className="underline hover:text-red-950"
+                    >
+                      {err?.message}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Redirect Confirmation Banner */}
+      {submittedUrl && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mt-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-950"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5">
+              <CheckCircle2
+                className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
+              <div>
+                <h4 className="font-display text-sm font-bold text-emerald-950">
+                  Redirecting you to WhatsApp
+                </h4>
+                <p className="mt-0.5 text-xs leading-relaxed text-emerald-900">
+                  Your travel enquiry for <strong>{BUSINESS_CONFIG.name}</strong>{' '}
+                  has been prepared ({BUSINESS_CONFIG.phoneDisplay}). Sending an
+                  enquiry does not automatically confirm a booking or store data.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={submittedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#1FA84F] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#198C41]"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>Open WhatsApp</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      )}
+
+      <form
+        onSubmit={handleSubmit(onValidSubmit, onInvalid)}
+        noValidate
+        className="mt-6 space-y-4"
+      >
+        {/* Row 1: Full Name + Phone Number */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="field-fullName"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Full Name <span className="text-crimson">*</span>
+            </label>
+            <input
+              id="field-fullName"
+              type="text"
+              autoComplete="name"
+              placeholder="Enter your full name"
+              aria-invalid={Boolean(errors.fullName)}
+              aria-describedby={errors.fullName ? 'error-fullName' : undefined}
+              className={`${inputBaseClass} ${
+                errors.fullName ? inputErrorClass : ''
+              }`}
+              {...register('fullName')}
+            />
+            {errors.fullName && (
+              <p
+                id="error-fullName"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.fullName.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="field-phoneNumber"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Phone Number <span className="text-crimson">*</span>
+            </label>
+            <div className="relative">
+              <Phone
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-muted"
+                aria-hidden="true"
+              />
+              <input
+                id="field-phoneNumber"
+                type="tel"
+                autoComplete="tel"
+                placeholder="+91 98XXXXXXXX"
+                aria-invalid={Boolean(errors.phoneNumber)}
+                aria-describedby={
+                  errors.phoneNumber ? 'error-phoneNumber' : undefined
+                }
+                className={`${inputBaseClass} pl-9 ${
+                  errors.phoneNumber ? inputErrorClass : ''
+                }`}
+                {...register('phoneNumber')}
+              />
+            </div>
+            {errors.phoneNumber && (
+              <p
+                id="error-phoneNumber"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.phoneNumber.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Row 2: Pickup Location + Destination */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="field-pickupLocation"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Pickup Location <span className="text-crimson">*</span>
+            </label>
+            <div className="relative">
+              <MapPin
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-crimson"
+                aria-hidden="true"
+              />
+              <input
+                id="field-pickupLocation"
+                type="text"
+                placeholder="Solapur"
+                aria-invalid={Boolean(errors.pickupLocation)}
+                aria-describedby={
+                  errors.pickupLocation ? 'error-pickupLocation' : undefined
+                }
+                className={`${inputBaseClass} pl-9 ${
+                  errors.pickupLocation ? inputErrorClass : ''
+                }`}
+                {...register('pickupLocation')}
+              />
+            </div>
+            {errors.pickupLocation && (
+              <p
+                id="error-pickupLocation"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.pickupLocation.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="field-destination"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Destination <span className="text-crimson">*</span>
+            </label>
+            <input
+              id="field-destination"
+              type="text"
+              placeholder="e.g., Akkalkot, Tuljapur, Pune, Hyderabad"
+              aria-invalid={Boolean(errors.destination)}
+              aria-describedby={
+                errors.destination ? 'error-destination' : undefined
+              }
+              className={`${inputBaseClass} ${
+                errors.destination ? inputErrorClass : ''
+              }`}
+              {...register('destination')}
+            />
+            {errors.destination && (
+              <p
+                id="error-destination"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.destination.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Row 3: Journey Date + Return Date */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="field-journeyDate"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Journey Date <span className="text-crimson">*</span>
+            </label>
+            <div className="relative">
+              <Calendar
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-muted"
+                aria-hidden="true"
+              />
+              <input
+                id="field-journeyDate"
+                type="date"
+                min={todayIso}
+                aria-invalid={Boolean(errors.journeyDate)}
+                aria-describedby={
+                  errors.journeyDate ? 'error-journeyDate' : undefined
+                }
+                className={`${inputBaseClass} pl-9 ${
+                  errors.journeyDate ? inputErrorClass : ''
+                }`}
+                {...register('journeyDate')}
+              />
+            </div>
+            {errors.journeyDate && (
+              <p
+                id="error-journeyDate"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.journeyDate.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="field-returnDate"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Return Date{' '}
+              <span className="text-xs font-normal text-slate-muted">
+                (Optional)
+              </span>
+            </label>
+            <div className="relative">
+              <Calendar
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-muted"
+                aria-hidden="true"
+              />
+              <input
+                id="field-returnDate"
+                type="date"
+                min={watchedJourneyDate || todayIso}
+                aria-invalid={Boolean(errors.returnDate)}
+                aria-describedby={
+                  errors.returnDate ? 'error-returnDate' : undefined
+                }
+                className={`${inputBaseClass} pl-9 ${
+                  errors.returnDate ? inputErrorClass : ''
+                }`}
+                {...register('returnDate')}
+              />
+            </div>
+            {errors.returnDate && (
+              <p
+                id="error-returnDate"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.returnDate.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Row 4: Vehicle Preference + Passengers + Trip Type */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label
+              htmlFor="field-vehiclePreference"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Vehicle Preference <span className="text-crimson">*</span>
+            </label>
+            <select
+              id="field-vehiclePreference"
+              aria-invalid={Boolean(errors.vehiclePreference)}
+              aria-describedby={
+                errors.vehiclePreference
+                  ? 'error-vehiclePreference'
+                  : undefined
+              }
+              className={`${inputBaseClass} ${
+                errors.vehiclePreference ? inputErrorClass : ''
+              }`}
+              {...register('vehiclePreference')}
+            >
+              {VEHICLE_PREFERENCE_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            {errors.vehiclePreference && (
+              <p
+                id="error-vehiclePreference"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.vehiclePreference.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="field-passengerCount"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Number of Passengers <span className="text-crimson">*</span>
+            </label>
+            <div className="relative">
+              <Users
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-muted"
+                aria-hidden="true"
+              />
+              <input
+                id="field-passengerCount"
+                type="number"
+                min={1}
+                max={100}
+                inputMode="numeric"
+                aria-invalid={Boolean(errors.passengerCount)}
+                aria-describedby={
+                  errors.passengerCount ? 'error-passengerCount' : undefined
+                }
+                className={`${inputBaseClass} pl-9 ${
+                  errors.passengerCount ? inputErrorClass : ''
+                }`}
+                {...register('passengerCount')}
+              />
+            </div>
+            {errors.passengerCount && (
+              <p
+                id="error-passengerCount"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.passengerCount.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="field-tripType"
+              className="block text-xs font-bold text-navy sm:text-sm"
+            >
+              Trip Type <span className="text-crimson">*</span>
+            </label>
+            <select
+              id="field-tripType"
+              aria-invalid={Boolean(errors.tripType)}
+              aria-describedby={errors.tripType ? 'error-tripType' : undefined}
+              className={`${inputBaseClass} ${
+                errors.tripType ? inputErrorClass : ''
+              }`}
+              {...register('tripType')}
+            >
+              {TRIP_TYPE_OPTIONS.map((typeOption) => (
+                <option key={typeOption} value={typeOption}>
+                  {typeOption}
+                </option>
+              ))}
+            </select>
+            {errors.tripType && (
+              <p
+                id="error-tripType"
+                role="alert"
+                className="mt-1 text-xs font-medium text-red-700"
+              >
+                {errors.tripType.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Additional Requirements */}
+        <div>
+          <label
+            htmlFor="field-additionalRequirements"
+            className="block text-xs font-bold text-navy sm:text-sm"
+          >
+            Additional Requirements{' '}
+            <span className="text-xs font-normal text-slate-muted">
+              (Optional)
+            </span>
+          </label>
+          <textarea
+            id="field-additionalRequirements"
+            rows={2}
+            placeholder="Share pickup timing, multi-stop pilgrimage route notes, A/c or Non A/c preference, or luggage details..."
+            aria-invalid={Boolean(errors.additionalRequirements)}
+            aria-describedby={
+              errors.additionalRequirements
+                ? 'error-additionalRequirements'
+                : undefined
+            }
+            className={`${inputBaseClass} resize-y ${
+              errors.additionalRequirements ? inputErrorClass : ''
+            }`}
+            {...register('additionalRequirements')}
+          />
+          {errors.additionalRequirements && (
+            <p
+              id="error-additionalRequirements"
+              role="alert"
+              className="mt-1 text-xs font-medium text-red-700"
+            >
+              {errors.additionalRequirements.message}
+            </p>
+          )}
+        </div>
+
+        {/* Submit Bar */}
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-sand-border pt-4 sm:flex-row sm:items-center">
+          <p className="text-[11px] leading-relaxed text-slate-muted">
+            Clicking submit sends your enquiry details directly to WhatsApp (
+            {BUSINESS_CONFIG.phoneDisplay}). Enquiries are not automatically
+            confirmed bookings.
+          </p>
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-crimson px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-crimson-hover hover:shadow-lg disabled:opacity-60 sm:w-auto"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            <span>Send Enquiry via WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </div>
   );
 };

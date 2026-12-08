@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { Snowflake, Users } from 'lucide-react';
-import { VEHICLE_CATEGORIES } from '@/data/travelData';
+import {
+  FLEET_TRUST_HIGHLIGHTS,
+  VEHICLE_CATEGORIES,
+} from '@/data/travelData';
 import type { VehiclePreferenceOption } from '@/types/travel';
 import {
   buildVehicleWhatsAppMessage,
   buildWhatsAppUrl,
 } from '@/config/business';
 import { SITE_MEDIA } from '@/data/media';
-import { SectionHeader } from '@/components/common/SectionHeader';
+import { PageHeaderBanner } from '@/components/common/PageHeaderBanner';
+import { TrustRibbon } from '@/components/common/TrustRibbon';
 import {
   RevealBlock,
   StaggerContainer,
@@ -38,21 +42,31 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
     <section
       id="fleet"
       aria-labelledby="fleet-heading"
-      className="bg-ivory-deep/55 py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Our Fleet"
-          headingId="fleet-heading"
-          title="Choose the Right Vehicle for Your Journey"
-          subtitle="From comfortable 4+1 sedans to Force Urbania and 30-50 seater buses, explore our A/c & Non A/c vehicle options."
-        />
+      <PageHeaderBanner
+        title="Our Fleet"
+        breadcrumbLabel="Our Fleet"
+        headingId="fleet-heading"
+      />
+
+      <div className="mx-auto max-w-7xl px-4 pt-4 pb-14 sm:px-6 lg:px-8 lg:pb-16">
+        <RevealBlock className="mx-auto max-w-3xl text-center">
+          <h3 className="font-display text-2xl font-extrabold italic tracking-tight text-navy sm:text-3xl lg:text-4xl">
+            Choose the Right Vehicle for{' '}
+            <span className="text-crimson">Your Journey</span>
+          </h3>
+          <p className="mt-2.5 text-sm font-medium text-slate-muted sm:text-base">
+            A well-maintained fleet of comfortable, safe and reliable vehicles
+            for all your travel needs.
+          </p>
+        </RevealBlock>
 
         {/* Category Filter Tabs */}
         <div
           role="tablist"
           aria-label="Filter vehicle categories"
-          className="mt-8 flex flex-wrap items-center justify-center gap-2"
+          className="mt-7 flex flex-wrap items-center justify-center gap-2"
         >
           <button
             role="tab"
@@ -61,8 +75,8 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
             onClick={() => setSelectedCategoryId('all')}
             className={`min-h-[40px] rounded-full border px-4 py-2 text-xs font-bold tracking-wide uppercase transition-all sm:text-sm ${
               selectedCategoryId === 'all'
-                ? 'border-navy bg-navy text-ivory shadow-xs'
-                : 'border-sand-border bg-white text-charcoal hover:border-saffron hover:text-saffron'
+                ? 'border-navy bg-navy text-white shadow-xs'
+                : 'border-gold-border bg-cream text-navy hover:border-crimson hover:text-crimson'
             }`}
           >
             All Categories
@@ -79,8 +93,8 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                 onClick={() => setSelectedCategoryId(category.id)}
                 className={`min-h-[40px] rounded-full border px-4 py-2 text-xs font-bold tracking-wide uppercase transition-all sm:text-sm ${
                   active
-                    ? 'border-navy bg-navy text-ivory shadow-xs'
-                    : 'border-sand-border bg-white text-charcoal hover:border-saffron hover:text-saffron'
+                    ? 'border-navy bg-navy text-white shadow-xs'
+                    : 'border-gold-border bg-cream text-navy hover:border-crimson hover:text-crimson'
                 }`}
               >
                 {category.categoryName}
@@ -89,16 +103,16 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
           })}
         </div>
 
-        {/* All 7 Fleet Cards (Balanced 6-card grid + Full-width Bus/Coach Card) OR Focused Category */}
+        {/* All 7 Fleet Vehicles OR Focused Category */}
         {selectedCategory ? (
-          <div className="mt-10">
+          <div className="mt-9">
             <VehicleCategory
               category={selectedCategory}
               onSelectVehicleForForm={onSelectVehicleForForm}
             />
           </div>
         ) : (
-          <div className="mt-10 space-y-6">
+          <div className="mt-9 space-y-6">
             <StaggerContainer
               key="all-fleet-grid"
               className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
@@ -121,7 +135,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
 
             {flagshipCategory && flagshipVehicle && (
               <RevealBlock>
-                <article className="group overflow-hidden rounded-3xl border border-sand-border bg-white shadow-(--shadow-card) transition-shadow hover:border-gold/60 hover:shadow-(--shadow-card-hover)">
+                <article className="group overflow-hidden rounded-2xl border border-gold-border bg-white shadow-(--shadow-card) transition-shadow hover:border-gold hover:shadow-(--shadow-card-hover)">
                   <div className="grid grid-cols-1 items-center lg:grid-cols-12">
                     <div className="relative aspect-16/10 overflow-hidden bg-ivory-deep lg:col-span-6 lg:aspect-16/9">
                       <img
@@ -131,12 +145,9 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                         decoding="async"
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute top-3.5 left-3.5 rounded-full border border-white/25 bg-navy/90 px-3 py-1 text-[11px] font-bold tracking-wider text-gold-light uppercase backdrop-blur-xs">
-                        {flagshipCategory.categoryName}
-                      </span>
-                      <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/95 px-2.5 py-1 text-[11px] font-bold text-navy shadow-xs">
+                      <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 rounded-full border border-gold-border bg-white/95 px-2.5 py-1 text-[11px] font-bold text-navy shadow-xs">
                         <Snowflake
-                          className="h-3 w-3 text-saffron"
+                          className="h-3 w-3 text-crimson"
                           aria-hidden="true"
                         />
                         <span>{flagshipVehicle.acLabel}</span>
@@ -145,32 +156,27 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
 
                     <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-saffron-soft px-3 py-1 text-xs font-bold text-saffron">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-navy px-4 py-1.5 font-display text-xs font-extrabold text-white shadow-xs sm:text-sm">
+                            {flagshipVehicle.badgeTitle}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 text-xs font-extrabold text-navy shadow-xs sm:text-sm">
                             <Users className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>{flagshipVehicle.capacityLabel}</span>
                           </span>
-                          <span className="text-xs font-semibold text-slate-muted">
-                            {flagshipVehicle.acLabel}
-                          </span>
                         </div>
 
-                        <h3 className="mt-4 font-display text-2xl font-extrabold text-navy sm:text-3xl">
-                          {flagshipVehicle.name}
-                        </h3>
+                        <p className="mt-4 text-xs font-bold tracking-wide text-crimson uppercase">
+                          {flagshipVehicle.name} ({flagshipVehicle.capacityLabel}) ·{' '}
+                          {flagshipVehicle.acLabel}
+                        </p>
 
-                        {flagshipVehicle.modelSubtitle && (
-                          <p className="mt-1 text-sm font-semibold text-saffron">
-                            {flagshipVehicle.modelSubtitle}
-                          </p>
-                        )}
-
-                        <p className="mt-3 text-sm leading-relaxed text-slate-muted sm:text-base">
+                        <p className="mt-2.5 text-sm leading-relaxed font-medium text-charcoal/85 sm:text-base">
                           {flagshipCategory.description}
                         </p>
                       </div>
 
-                      <div className="mt-6 flex flex-col gap-3 border-t border-sand-border/70 pt-5 sm:flex-row sm:items-center">
+                      <div className="mt-6 flex flex-col gap-3 border-t border-gold-border/50 pt-5 sm:flex-row sm:items-center">
                         <a
                           href={buildWhatsAppUrl(
                             buildVehicleWhatsAppMessage(
@@ -180,9 +186,9 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-bold text-ivory transition-colors hover:bg-saffron"
+                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-crimson"
                         >
-                          <WhatsAppIcon className="h-4 w-4" />
+                          <WhatsAppIcon className="h-4 w-4 text-[#4ADE80]" />
                           <span>Enquire Now</span>
                         </a>
 
@@ -194,7 +200,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                                 flagshipCategory.formPreferenceValue,
                               )
                             }
-                            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-navy/20 bg-ivory px-5 py-2.5 text-xs font-bold text-navy transition-colors hover:border-saffron hover:text-saffron"
+                            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-gold-border bg-cream px-5 py-2.5 text-xs font-bold text-navy transition-colors hover:border-crimson hover:text-crimson"
                           >
                             Select in Enquiry Form
                           </button>
@@ -208,13 +214,14 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
           </div>
         )}
 
-        {/* Fleet Note */}
         <p className="mt-8 text-center text-xs leading-relaxed text-slate-muted">
           Note: Select your preferred seating capacity and A/c or Non A/c option.
           Final vehicle availability and travel arrangements are confirmed directly
           upon enquiry.
         </p>
       </div>
+
+      <TrustRibbon items={FLEET_TRUST_HIGHLIGHTS} />
     </section>
   );
 };

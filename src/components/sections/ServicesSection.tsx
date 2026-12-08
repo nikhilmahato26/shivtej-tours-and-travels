@@ -1,7 +1,9 @@
 import React from 'react';
-import { SERVICES_LIST } from '@/data/travelData';
-import { SectionHeader } from '@/components/common/SectionHeader';
+import { SERVICES_LIST, SERVICES_TRUST_HIGHLIGHTS } from '@/data/travelData';
+import { PageHeaderBanner } from '@/components/common/PageHeaderBanner';
+import { TrustRibbon } from '@/components/common/TrustRibbon';
 import {
+  RevealBlock,
   StaggerContainer,
   StaggerItem,
 } from '@/components/common/MotionPrimitives';
@@ -12,17 +14,25 @@ export const ServicesSection: React.FC = () => {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-ivory-deep/65 py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Our Services"
-          headingId="services-heading"
-          title="Travel Solutions for Every Occasion"
-          subtitle="Comfortable car rentals, sacred pilgrimage journeys, family tours and tailored travel arrangements starting from Solapur."
-        />
+      <PageHeaderBanner
+        title="Our Services"
+        breadcrumbLabel="Our Services"
+        headingId="services-heading"
+      />
 
-        <StaggerContainer className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-4 pt-4 pb-14 sm:px-6 lg:px-8 lg:pb-16">
+        <RevealBlock className="mx-auto max-w-2xl text-center">
+          <h3 className="font-display text-2xl font-extrabold italic tracking-tight text-navy sm:text-3xl lg:text-4xl">
+            Travel Solutions for Every Journey
+          </h3>
+          <p className="mt-2.5 text-sm font-medium text-slate-muted sm:text-base">
+            A complete range of travel services tailored to your needs.
+          </p>
+        </RevealBlock>
+
+        <StaggerContainer className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {SERVICES_LIST.map((service) => (
             <StaggerItem key={service.id} className="h-full">
               <ServiceCard service={service} />
@@ -30,6 +40,8 @@ export const ServicesSection: React.FC = () => {
           ))}
         </StaggerContainer>
       </div>
+
+      <TrustRibbon items={SERVICES_TRUST_HIGHLIGHTS} />
     </section>
   );
 };

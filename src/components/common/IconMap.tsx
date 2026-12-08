@@ -1,8 +1,11 @@
 import React from 'react';
 import {
+  Award,
   Building2,
+  Camera,
   Car,
   Compass,
+  Heart,
   Landmark,
   MapPin,
   Route,
@@ -41,6 +44,12 @@ export const ServiceLucideIcon: React.FC<IconMapProps> = ({
       return <Building2 className={className} aria-hidden="true" />;
     case 'shield-check':
       return <ShieldCheck className={className} aria-hidden="true" />;
+    case 'camera':
+      return <Camera className={className} aria-hidden="true" />;
+    case 'award':
+      return <Award className={className} aria-hidden="true" />;
+    case 'heart':
+      return <Heart className={className} aria-hidden="true" />;
     case 'sparkles':
     default:
       return <Sparkles className={className} aria-hidden="true" />;

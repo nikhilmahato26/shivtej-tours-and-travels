@@ -19,7 +19,6 @@ interface VehicleCardProps {
 
 export const VehicleCard: React.FC<VehicleCardProps> = ({
   vehicle,
-  categoryName,
   description,
   formPreferenceValue,
   onSelectVehicleForForm,
@@ -37,13 +36,20 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
     buildVehicleWhatsAppMessage(vehicle.name, detailSummary),
   );
 
+  const specLine =
+    vehicle.id === 'sedan-4-plus-1' ||
+    vehicle.id === 'suv-6-plus-1' ||
+    vehicle.id === 'muv-6-plus-1'
+      ? `${vehicle.name} · ${vehicle.modelSubtitle}`
+      : `${vehicle.name} (${vehicle.capacityLabel})`;
+
   return (
     <motion.article
-      whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       transition={{ duration: 0.24, ease: 'easeOut' }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sand-border bg-white shadow-(--shadow-card) transition-shadow hover:border-gold/60 hover:shadow-(--shadow-card-hover)"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold-border bg-white shadow-(--shadow-card) transition-shadow hover:border-gold hover:shadow-(--shadow-card-hover)"
     >
-      {/* Consistent 16:10 Image Container */}
+      {/* Image Frame */}
       <div className="relative aspect-16/10 overflow-hidden bg-ivory-deep">
         <img
           src={SITE_MEDIA.fleet[vehicle.imageKey]}
@@ -53,57 +59,46 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
         />
 
-        {/* Category Pill */}
-        <span className="absolute top-3 left-3 rounded-full border border-white/25 bg-navy/90 px-3 py-1 text-[11px] font-bold tracking-wider text-gold-light uppercase backdrop-blur-xs">
-          {categoryName}
-        </span>
-
-        {/* Climate Option Pill */}
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/95 px-2.5 py-1 text-[11px] font-bold text-navy shadow-xs">
-          <Snowflake className="h-3 w-3 text-saffron" aria-hidden="true" />
+        {/* Subtle A/c & Non A/c Tag */}
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-gold-border bg-white/95 px-2.5 py-1 text-[11px] font-bold text-navy shadow-xs">
+          <Snowflake className="h-3 w-3 text-crimson" aria-hidden="true" />
           <span>{vehicle.acLabel}</span>
         </span>
       </div>
 
-      {/* Body */}
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+      {/* Overlapping Navy + Gold Pills (Signature Fleet Style) */}
+      <div className="relative z-10 -mt-4 mx-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+        <span className="rounded-full bg-navy px-4 py-1.5 font-display text-xs font-extrabold text-white shadow-sm sm:text-sm">
+          {vehicle.badgeTitle}
+        </span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-gold px-3.5 py-1.5 text-xs font-extrabold text-navy shadow-sm sm:text-sm">
+          <Users className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{vehicle.capacityLabel}</span>
+        </span>
+      </div>
+
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col justify-between px-5 pt-4 pb-5 text-center">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-saffron-soft px-2.5 py-1 text-xs font-bold text-saffron">
-              <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{vehicle.capacityLabel}</span>
-            </span>
-
-            <span className="text-xs font-semibold text-slate-muted">
-              {vehicle.acLabel}
-            </span>
-          </div>
-
-          <h3 className="mt-3 font-display text-xl font-extrabold text-navy">
-            {vehicle.name}
-          </h3>
-
-          {vehicle.modelSubtitle && (
-            <p className="mt-1 text-sm font-semibold text-saffron">
-              {vehicle.modelSubtitle}
-            </p>
-          )}
+          <p className="text-xs font-bold tracking-wide text-crimson uppercase">
+            {specLine}
+          </p>
 
           {description && (
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-muted">
+            <p className="mt-2 text-sm leading-relaxed font-medium text-charcoal/85">
               {description}
             </p>
           )}
         </div>
 
-        <div className="mt-5 flex flex-col gap-2 border-t border-sand-border/70 pt-4">
+        <div className="mt-5 flex flex-col gap-2 border-t border-gold-border/50 pt-4">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-ivory transition-colors hover:bg-saffron"
+            className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-crimson"
           >
-            <WhatsAppIcon className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 text-[#4ADE80]" />
             <span>Enquire Now</span>
           </a>
 
@@ -111,7 +106,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
             <button
               type="button"
               onClick={() => onSelectVehicleForForm(formPreferenceValue)}
-              className="inline-flex min-h-[36px] w-full items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold text-navy/80 transition-colors hover:bg-ivory-deep hover:text-navy"
+              className="inline-flex min-h-[34px] w-full items-center justify-center rounded-lg px-3 py-1 text-xs font-bold text-navy/80 transition-colors hover:bg-cream hover:text-crimson"
             >
               Select in Enquiry Form
             </button>

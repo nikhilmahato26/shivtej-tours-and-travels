@@ -8,12 +8,8 @@ import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
-import { RoutesSection } from '@/components/sections/RoutesSection';
-import { PilgrimageSection } from '@/components/sections/PilgrimageSection';
 import { FleetSection } from '@/components/sections/FleetSection';
-import { WhyChooseUs } from '@/components/sections/WhyChooseUs';
-import { HowToBook } from '@/components/sections/HowToBook';
-import { TravelEnquiryForm } from '@/components/sections/TravelEnquiryForm';
+import { DestinationsSection } from '@/components/sections/DestinationsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
 const PATH_TO_SECTION: Record<string, string> = {
@@ -22,7 +18,7 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/services': 'services',
   '/fleet': 'fleet',
   '/destinations': 'destinations',
-  '/routes': 'routes',
+  '/routes': 'destinations',
   '/book': 'enquiry-form',
   '/contact': 'contact',
 };
@@ -31,9 +27,8 @@ const OBSERVED_SECTIONS = [
   'home',
   'about',
   'services',
-  'routes',
-  'destinations',
   'fleet',
+  'destinations',
   'contact',
 ] as const;
 
@@ -65,7 +60,7 @@ export const HomePage: React.FC = () => {
       if (location.pathname !== path) {
         navigate(path);
       }
-      setActiveSection(sectionId === 'routes' ? 'destinations' : sectionId);
+      setActiveSection(sectionId === 'enquiry-form' ? 'contact' : sectionId);
       requestAnimationFrame(() => {
         scrollToSection(sectionId);
       });
@@ -73,7 +68,6 @@ export const HomePage: React.FC = () => {
     [location.pathname, navigate, scrollToSection],
   );
 
-  // Handle direct route visits (e.g., /fleet, /contact, /destinations)
   useEffect(() => {
     const targetSection = PATH_TO_SECTION[location.pathname];
     if (targetSection && targetSection !== 'home') {
@@ -92,7 +86,6 @@ export const HomePage: React.FC = () => {
     return undefined;
   }, [location.pathname, location.hash, scrollToSection]);
 
-  // Active navigation indicator via IntersectionObserver
   useEffect(() => {
     const elements = OBSERVED_SECTIONS.map((id) =>
       document.getElementById(id),
@@ -107,8 +100,7 @@ export const HomePage: React.FC = () => {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         if (visible.length > 0) {
-          const id = visible[0].target.id;
-          setActiveSection(id === 'routes' ? 'destinations' : id);
+          setActiveSection(visible[0].target.id);
         }
       },
       {
@@ -141,15 +133,14 @@ export const HomePage: React.FC = () => {
     <>
       <SeoHead />
 
-      {/* Skip Link for Keyboard Accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-xl focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-ivory focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-xl focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
       >
         Skip to main content
       </a>
 
-      <div className="flex min-h-screen flex-col bg-ivory text-charcoal">
+      <div className="flex min-h-screen flex-col bg-white text-charcoal">
         <Navbar
           activeSection={activeSection}
           onNavigateSection={handleNavigateSection}
@@ -159,20 +150,14 @@ export const HomePage: React.FC = () => {
           <HeroSection onNavigateSection={handleNavigateSection} />
           <AboutSection onNavigateSection={handleNavigateSection} />
           <ServicesSection />
-          <RoutesSection
-            onSelectDestinationForForm={handleSelectDestinationForForm}
-          />
-          <PilgrimageSection
-            onSelectDestinationForForm={handleSelectDestinationForForm}
-          />
           <FleetSection onSelectVehicleForForm={handleSelectVehicleForForm} />
-          <WhyChooseUs />
-          <HowToBook />
-          <TravelEnquiryForm
+          <DestinationsSection
+            onSelectDestinationForForm={handleSelectDestinationForForm}
+          />
+          <ContactSection
             prefilledDestination={prefilledDestination}
             prefilledVehicle={prefilledVehicle}
           />
-          <ContactSection />
         </main>
 
         <Footer onNavigateSection={handleNavigateSection} />

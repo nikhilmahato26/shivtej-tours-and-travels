@@ -1,77 +1,127 @@
 import type {
   BookingStep,
-  PilgrimageDestination,
   ServiceItem,
   TravelRouteItem,
   TripTypeOption,
+  TrustHighlightItem,
   VehicleCategory,
   VehiclePreferenceOption,
-  WhyChooseItem,
 } from '@/types/travel';
 
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', path: '/' },
   { id: 'about', label: 'About Us', path: '/about' },
-  { id: 'services', label: 'Services', path: '/services' },
+  { id: 'services', label: 'Our Services', path: '/services' },
   { id: 'fleet', label: 'Our Fleet', path: '/fleet' },
   { id: 'destinations', label: 'Destinations', path: '/destinations' },
-  { id: 'contact', label: 'Contact', path: '/contact' },
+  { id: 'contact', label: 'Contact Us', path: '/contact' },
 ] as const;
+
+export const HERO_TRUST_HIGHLIGHTS: readonly TrustHighlightItem[] = [
+  { label: 'Well-Maintained Vehicles', icon: 'car' },
+  { label: 'Professional Chauffeurs', icon: 'users' },
+  { label: 'Safe & Reliable Service', icon: 'shield-check' },
+  { label: 'Ideal for Family & Groups', icon: 'heart' },
+  { label: 'Affordable & Transparent Pricing', icon: 'award' },
+];
+
+export const ABOUT_PILLAR_ITEMS: readonly TrustHighlightItem[] = [
+  { label: 'Experienced Team', icon: 'users' },
+  { label: 'Reliable Service', icon: 'award' },
+  { label: 'Well-Maintained Vehicles', icon: 'car' },
+  { label: 'Safety First', icon: 'shield-check' },
+  { label: 'Customer Satisfaction', icon: 'heart' },
+];
+
+export const SERVICES_TRUST_HIGHLIGHTS: readonly TrustHighlightItem[] = [
+  { label: 'Clean & Well-Maintained Vehicles', icon: 'car' },
+  { label: 'Professional Chauffeurs', icon: 'users' },
+  { label: 'Safe & Reliable Travel', icon: 'shield-check' },
+  { label: 'Affordable & Transparent Pricing', icon: 'award' },
+];
+
+export const FLEET_TRUST_HIGHLIGHTS: readonly TrustHighlightItem[] = [
+  { label: 'Clean & Well-Maintained Fleet', icon: 'car' },
+  { label: 'Experienced & Verified Chauffeurs', icon: 'users' },
+  { label: 'Safe & Comfortable Travel', icon: 'shield-check' },
+  { label: 'Wide Range of Seating Options', icon: 'sliders' },
+  { label: 'Affordable & Transparent Pricing', icon: 'award' },
+];
+
+export const DESTINATIONS_TRUST_HIGHLIGHTS: readonly TrustHighlightItem[] = [
+  { label: 'Clean & Well-Maintained Vehicles', icon: 'car' },
+  { label: 'Experienced & Verified Chauffeurs', icon: 'users' },
+  { label: 'Safe & Comfortable Travel', icon: 'shield-check' },
+  { label: 'Family & Group Travel Solutions', icon: 'heart' },
+  { label: 'Customized Tour Packages', icon: 'map-pin' },
+];
 
 export const SERVICES_LIST: readonly ServiceItem[] = [
   {
-    id: 'car-rental',
-    title: 'Car Rental Services',
+    id: 'local-car-rental',
+    title: 'Local Car Rental',
     description:
-      'Choose from a range of vehicle categories for local travel, outstation journeys and customized travel requirements.',
+      'Convenient transportation for local travel, personal visits, shopping and daily needs.',
     icon: 'car',
+    photoKey: 'localRental',
+    photoAlt: 'ShivTej Tours and Travels white Swift Dzire for local car rental',
     whatsappMessage:
-      'Hello ShivTej Tours and Travels, I would like to enquire about Car Rental Services. Please share the available travel options.',
+      'Hello ShivTej Tours and Travels, I would like to enquire about Local Car Rental services in Solapur.',
+  },
+  {
+    id: 'outstation-car-rental',
+    title: 'Outstation Car Rental',
+    description:
+      'Comfortable and reliable vehicles for one-way and round-trip journeys.',
+    icon: 'route',
+    photoKey: 'outstationRental',
+    photoAlt: 'Touring MUV travelling comfortably along an open highway',
+    whatsappMessage:
+      'Hello ShivTej Tours and Travels, I would like to enquire about Outstation Car Rental from Solapur.',
+  },
+  {
+    id: 'family-holiday-tours',
+    title: 'Family & Holiday Tours',
+    description:
+      'Enjoy memorable vacations with your family and friends through customized travel plans.',
+    icon: 'camera',
+    photoKey: 'familyTours',
+    photoAlt: 'Indian family enjoying a scenic mountain viewpoint road trip',
+    whatsappMessage:
+      'Hello ShivTej Tours and Travels, I would like to enquire about Family and Holiday Tours.',
   },
   {
     id: 'pilgrimage-tours',
     title: 'Pilgrimage Tours',
     description:
-      'Plan comfortable journeys from Solapur to important pilgrimage destinations including Akkalkot, Tuljapur, Pandharpur and Ganagapur.',
+      'Comfortable travel arrangements for religious destinations and temple visits.',
     icon: 'landmark',
+    photoKey: 'pilgrimageTours',
+    photoAlt: 'Golden-hour temple heritage gateway in Maharashtra',
     whatsappMessage:
-      'Hello ShivTej Tours and Travels, I would like to enquire about Pilgrimage Tours from Solapur. Please share the available travel options.',
+      'Hello ShivTej Tours and Travels, I would like to enquire about Pilgrimage Tours from Solapur.',
   },
   {
-    id: 'family-tours',
-    title: 'Family Tours',
+    id: 'group-transportation',
+    title: 'Group Transportation',
     description:
-      'Travel together with your family using suitable vehicle options for comfortable trips and memorable journeys.',
+      'Spacious Tempo Travellers for family functions, group tours and special occasions.',
     icon: 'users',
+    photoKey: 'groupTransport',
+    photoAlt: 'ShivTej Tours and Travels spacious white Tempo Traveller',
     whatsappMessage:
-      'Hello ShivTej Tours and Travels, I would like to enquire about Family Tours. Please share the available travel options.',
+      'Hello ShivTej Tours and Travels, I would like to enquire about Group Transportation options.',
   },
   {
-    id: 'holiday-packages',
-    title: 'Holiday Packages',
+    id: 'customized-tour-packages',
+    title: 'Customized Tour Packages',
     description:
-      'Explore holiday travel options and plan your next trip with customized travel enquiries.',
-    icon: 'compass',
-    whatsappMessage:
-      'Hello ShivTej Tours and Travels, I would like to enquire about Holiday Packages. Please share the available travel options.',
-  },
-  {
-    id: 'outstation-travel',
-    title: 'Outstation Travel',
-    description:
-      'Travel from Solapur to destinations such as Kolhapur, Pune, Hyderabad and other major destinations across India.',
+      'Travel plans designed according to your destination, schedule and budget.',
     icon: 'map-pin',
+    photoKey: 'customPackages',
+    photoAlt: 'Scenic winding mountain highway through lush green hills',
     whatsappMessage:
-      'Hello ShivTej Tours and Travels, I would like to enquire about Outstation Travel from Solapur. Please share the available travel options.',
-  },
-  {
-    id: 'customized-travel',
-    title: 'Customized Travel Services',
-    description:
-      'Discuss your travel plans and requirements with ShivTej Tours and Travels to enquire about a suitable travel arrangement.',
-    icon: 'sliders',
-    whatsappMessage:
-      'Hello ShivTej Tours and Travels, I would like to enquire about Customized Travel Services. Please share the available travel options.',
+      'Hello ShivTej Tours and Travels, I would like to enquire about Customized Tour Packages.',
   },
 ];
 
@@ -80,120 +130,82 @@ export const MAIN_ROUTES: readonly TravelRouteItem[] = [
     id: 'solapur-akkalkot',
     origin: 'Solapur',
     destination: 'Akkalkot',
-    label: 'Solapur to Akkalkot',
+    label: 'Akkalkot',
     category: 'Pilgrimage',
-    subtitle: 'Peaceful travel option for devotees visiting Akkalkot.',
+    subtitle: 'Seek blessings at the holy abode of Shri Swami Samarth Maharaj.',
     imageKey: 'akkalkot',
-    imageAlt: 'Traditional sandstone temple courtyard in Akkalkot in warm morning light',
+    imageAlt: 'Sacred temple courtyard and architecture in Akkalkot',
   },
   {
     id: 'solapur-tuljapur',
     origin: 'Solapur',
     destination: 'Tuljapur',
-    label: 'Solapur to Tuljapur',
+    label: 'Tuljapur',
     category: 'Pilgrimage',
-    subtitle: 'Comfortable road journeys from Solapur to Tuljapur.',
+    subtitle: 'Visit the sacred Tulja Bhavani Temple and experience divine peace.',
     imageKey: 'tuljapur',
-    imageAlt: 'Historic hilltop stone fort gateway and temple entrance in Tuljapur, Maharashtra',
+    imageAlt: 'Historic hilltop gateway and Tulja Bhavani Temple view in Tuljapur',
   },
   {
     id: 'solapur-pandharpur',
     origin: 'Solapur',
     destination: 'Pandharpur',
-    label: 'Solapur to Pandharpur',
+    label: 'Pandharpur',
     category: 'Pilgrimage',
-    subtitle: 'Convenient travel arrangements for families visiting Pandharpur.',
+    subtitle: 'A revered pilgrimage place dedicated to Lord Vitthal and Rukmini Mata.',
     imageKey: 'pandharpur',
-    imageAlt: 'Calm riverfront stone ghats and heritage temple architecture in Pandharpur',
+    imageAlt: 'Riverfront stone ghats and heritage temple spires in Pandharpur',
   },
   {
     id: 'solapur-ganagapur',
     origin: 'Solapur',
     destination: 'Ganagapur',
-    label: 'Solapur to Ganagapur',
+    label: 'Ganagapur',
     category: 'Pilgrimage',
-    subtitle: 'Reliable car and group travel enquiries for Ganagapur.',
+    subtitle: 'A holy place associated with Lord Dattatreya.',
     imageKey: 'ganagapur',
-    imageAlt: 'Tranquil riverside temple steps and shaded heritage courtyard in Ganagapur',
+    imageAlt: 'Tranquil riverside temple courtyard and steps in Ganagapur',
   },
   {
     id: 'solapur-kolhapur',
     origin: 'Solapur',
     destination: 'Kolhapur',
-    label: 'Solapur to Kolhapur',
+    label: 'Kolhapur',
     category: 'Outstation',
-    subtitle: 'Direct outstation travel from Solapur to Kolhapur.',
+    subtitle: "Visit the famous Mahalakshmi Temple and explore the city's heritage.",
     imageKey: 'kolhapur',
-    imageAlt: 'Heritage Indo-Saracenic stone palace facade and landscaped garden in Kolhapur',
+    imageAlt: 'Carved stone architecture and spire of Mahalakshmi Temple in Kolhapur',
   },
   {
     id: 'solapur-pune',
     origin: 'Solapur',
     destination: 'Pune',
-    label: 'Solapur to Pune',
+    label: 'Pune',
     category: 'Outstation',
-    subtitle: 'Comfortable intercity car rental from Solapur to Pune.',
+    subtitle: 'Business hub with great culture, food, shopping & attractions.',
     imageKey: 'pune',
-    imageAlt: 'Scenic expressway curving through lush green hills near Pune, Maharashtra',
+    imageAlt: 'Historic Shaniwar Wada fort entrance in Pune, Maharashtra',
   },
   {
     id: 'solapur-hyderabad',
     origin: 'Solapur',
     destination: 'Hyderabad',
-    label: 'Solapur to Hyderabad',
+    label: 'Hyderabad',
     category: 'Outstation',
-    subtitle: 'Convenient outstation trips from Solapur to Hyderabad.',
+    subtitle: 'A perfect destination for history, culture, food & shopping.',
     imageKey: 'hyderabad',
-    imageAlt: 'Historic Charminar monument arches and busy street scene in Hyderabad',
+    imageAlt: 'Iconic Charminar monument in Hyderabad',
   },
   {
     id: 'all-india-outstation',
     origin: 'Solapur',
     destination: 'All India Outstation Travel',
-    label: 'All India Outstation Travel',
+    label: 'And Many More...',
     category: 'Pan-India',
-    subtitle: 'Customized outstation journeys to destinations across India.',
+    subtitle:
+      'We also arrange customized trips to destinations across Maharashtra and India.',
     imageKey: 'allIndia',
-    imageAlt: 'Open scenic Indian national highway stretching across sunlit plains',
-  },
-];
-
-export const PILGRIMAGE_DESTINATIONS: readonly PilgrimageDestination[] = [
-  {
-    id: 'akkalkot',
-    name: 'Akkalkot',
-    regionLabel: 'Solapur District, Maharashtra',
-    description:
-      'A serene pilgrimage destination near Solapur, ideal for individual travellers and family visits.',
-    imageKey: 'akkalkot',
-    imageAlt: 'Peaceful sandstone temple courtyard and shade trees in Akkalkot',
-  },
-  {
-    id: 'tuljapur',
-    name: 'Tuljapur',
-    regionLabel: 'Maharashtra',
-    description:
-      'A revered hillside pilgrimage town visited by families and devotees travelling from Solapur.',
-    imageKey: 'tuljapur',
-    imageAlt: 'Historic hilltop stone fort ramparts and heritage gateway in Tuljapur',
-  },
-  {
-    id: 'pandharpur',
-    name: 'Pandharpur',
-    regionLabel: 'Solapur District, Maharashtra',
-    description:
-      'A cherished sacred destination along the riverfront, well suited for family and group journeys.',
-    imageKey: 'pandharpur',
-    imageAlt: 'Serene morning light over stone ghats and heritage spires in Pandharpur',
-  },
-  {
-    id: 'ganagapur',
-    name: 'Ganagapur',
-    regionLabel: 'Kalaburagi District, Karnataka',
-    description:
-      'A tranquil spiritual destination accessible by road from Solapur for peaceful family visits.',
-    imageKey: 'ganagapur',
-    imageAlt: 'Calm morning stone steps and riverfront temple architecture in Ganagapur',
+    imageAlt: 'Open scenic green highway across Maharashtra and India',
   },
 ];
 
@@ -201,76 +213,80 @@ export const VEHICLE_CATEGORIES: readonly VehicleCategory[] = [
   {
     id: 'sedan',
     categoryName: 'Sedan',
-    badgeText: '4+1 Seater · A/c & Non A/c',
+    badgeText: '4 + 1 Seater · A/c & Non A/c',
     description:
-      'Comfortable 4+1 sedan options (Swift Dzire / Similar) available in A/c & Non A/c for everyday travel and outstation journeys.',
+      'Ideal for Local Travel, Airport Transfers & Outstation Trips.',
     formPreferenceValue: 'Sedan 4+1 (Swift Dzire / Similar) – A/c & Non A/c',
     vehicles: [
       {
         id: 'sedan-4-plus-1',
         name: 'Sedan 4+1',
+        badgeTitle: 'Swift Dzire',
         modelSubtitle: 'Swift Dzire / Similar',
         capacityLabel: '4+1 Seater',
         acLabel: 'A/c & Non A/c',
         imageKey: 'dzire',
-        imageAlt: 'ShivTej Tours and Travels white Swift Dzire Sedan 4+1 vehicle',
+        imageAlt: 'ShivTej Tours and Travels white Swift Dzire Sedan 4+1',
       },
     ],
   },
   {
     id: 'suv',
     categoryName: 'SUV',
-    badgeText: '6+1 Seater · A/c & Non A/c',
+    badgeText: '6 + 1 Seater · A/c & Non A/c',
     description:
-      'Spacious 6+1 SUV options (Maruti Ertiga / Similar) in A/c & Non A/c suitable for family trips and group travel.',
+      'Perfect for Families, Weekend Getaways & Long Distance Travel.',
     formPreferenceValue: 'SUV 6+1 (Maruti Ertiga / Similar) – A/c & Non A/c',
     vehicles: [
       {
         id: 'suv-6-plus-1',
         name: 'SUV 6+1',
+        badgeTitle: 'Ertiga',
         modelSubtitle: 'Maruti Ertiga / Similar',
         capacityLabel: '6+1 Seater',
         acLabel: 'A/c & Non A/c',
         imageKey: 'ertiga',
-        imageAlt: 'ShivTej Tours and Travels white Maruti Ertiga SUV 6+1 vehicle',
+        imageAlt: 'ShivTej Tours and Travels white Maruti Ertiga SUV 6+1',
       },
     ],
   },
   {
     id: 'muv',
     categoryName: 'MUV',
-    badgeText: '6+1 Seater · A/c & Non A/c',
+    badgeText: '6 + 1 Seater · A/c & Non A/c',
     description:
-      'Spacious 6+1 MUV options (Innova Crysta / Similar) available in A/c & Non A/c for comfortable family and longer-distance journeys.',
+      'Premium & Spacious Travel for Family, Corporate & Outstation Trips.',
     formPreferenceValue: 'MUV 6+1 (Innova Crysta / Similar) – A/c & Non A/c',
     vehicles: [
       {
         id: 'muv-6-plus-1',
         name: 'MUV 6+1',
+        badgeTitle: 'Innova Crysta',
         modelSubtitle: 'Innova Crysta / Similar',
         capacityLabel: '6+1 Seater',
         acLabel: 'A/c & Non A/c',
         imageKey: 'crysta',
-        imageAlt: 'ShivTej Tours and Travels white Toyota Innova Crysta MUV 6+1 vehicle',
+        imageAlt: 'ShivTej Tours and Travels white Toyota Innova Crysta MUV 6+1',
       },
     ],
   },
   {
     id: 'force-cruiser',
     categoryName: 'Force Cruiser',
-    badgeText: '12+1 Seater · A/c & Non A/c',
+    badgeText: '12 + 1 Seater · A/c & Non A/c',
     description:
-      'Practical 12+1 Seater Force Cruiser available in A/c & Non A/c for larger family trips and regional group travel.',
+      'Comfortable Group Travel for Family Trips, Tours & Pilgrimages.',
     formPreferenceValue: 'Force Cruiser 12+1 – A/c & Non A/c',
     vehicles: [
       {
         id: 'force-cruiser-12-plus-1',
         name: 'Force Cruiser 12+1',
-        modelSubtitle: '12+1 Seater Utility Group Vehicle',
+        badgeTitle: 'Force Cruiser',
+        modelSubtitle: '12+1 Seater Group Utility Vehicle',
         capacityLabel: '12+1 Seater',
         acLabel: 'A/c & Non A/c',
         imageKey: 'cruiser',
-        imageAlt: 'ShivTej Tours and Travels white Force Cruiser 12+1 vehicle',
+        imageAlt: 'ShivTej Tours and Travels white Force Cruiser 12+1',
       },
     ],
   },
@@ -279,36 +295,38 @@ export const VEHICLE_CATEGORIES: readonly VehicleCategory[] = [
     categoryName: 'Tempo Traveller',
     badgeText: '13-26 Seater · A/c & Non A/c',
     description:
-      'Group travel Tempo Traveller options from 13 to 26 Seater available in A/c & Non A/c for family outings, pilgrimage tours and larger journeys.',
+      'Spacious Tempo Travellers for Family Functions, Pilgrimage Tours & Group Journeys.',
     formPreferenceValue: 'Tempo Traveller 13-26 Seater – A/c & Non A/c',
     vehicles: [
       {
         id: 'tempo-traveller-13-26',
         name: 'Tempo Traveller',
+        badgeTitle: 'Tempo Traveller',
         modelSubtitle: '13-26 Seater Group Coach',
         capacityLabel: '13-26 Seater',
         acLabel: 'A/c & Non A/c',
         imageKey: 'tempoTraveller',
-        imageAlt: 'ShivTej Tours and Travels white Tempo Traveller 13 to 26 seater vehicle',
+        imageAlt: 'ShivTej Tours and Travels white Tempo Traveller 13-26 Seater',
       },
     ],
   },
   {
     id: 'force-urbania',
     categoryName: 'Force Urbania',
-    badgeText: '16+1 Seater · A/c',
+    badgeText: '16 + 1 Seater · A/c',
     description:
-      'Modern Force Urbania 16+1 Seater A/c vehicle offering comfortable group travel for family tours, pilgrimage visits and outstation journeys.',
+      'Premium Group Travel with More Space & Comfort.',
     formPreferenceValue: 'Force Urbania 16+1 Seater – A/c',
     vehicles: [
       {
         id: 'force-urbania-16-plus-1',
         name: 'Force Urbania',
+        badgeTitle: 'Force Urbania',
         modelSubtitle: '16+1 Seater Luxury Van',
         capacityLabel: '16+1 Seater',
         acLabel: 'A/c',
         imageKey: 'urbania',
-        imageAlt: 'ShivTej Tours and Travels Force Urbania 16+1 Seater A/c vehicle',
+        imageAlt: 'ShivTej Tours and Travels Force Urbania 16+1 Seater A/c',
       },
     ],
   },
@@ -317,64 +335,20 @@ export const VEHICLE_CATEGORIES: readonly VehicleCategory[] = [
     categoryName: 'Bus / Coach',
     badgeText: '30-50 Seater · A/c & Non A/c',
     description:
-      'Spacious 30 to 50 Seater Bus and Coach options in A/c & Non A/c for larger groups, pilgrimage tours and customized travel requirements.',
+      'Ideal for Large Groups, Corporate Tours, Events & Long Journeys.',
     formPreferenceValue: 'Bus / Coach 30-50 Seater – A/c & Non A/c',
     vehicles: [
       {
         id: 'bus-coach-30-50',
         name: 'Bus / Coach',
+        badgeTitle: 'Bus (Tourist Coach)',
         modelSubtitle: '30-50 Seater Tourist Bus',
         capacityLabel: '30-50 Seater',
         acLabel: 'A/c & Non A/c',
         imageKey: 'bus',
-        imageAlt: 'ShivTej Tours and Travels 30 to 50 Seater tourist Bus and Coach',
+        imageAlt: 'ShivTej Tours and Travels 30-50 Seater Tourist Bus / Coach',
       },
     ],
-  },
-];
-
-export const WHY_CHOOSE_ITEMS: readonly WhyChooseItem[] = [
-  {
-    id: 'multiple-categories',
-    title: 'Multiple Vehicle Categories',
-    description:
-      'Choose from Sedan (4+1), SUV (6+1), MUV (6+1), Force Cruiser (12+1), Tempo Traveller (13-26 Seater), Force Urbania (16+1) and Bus / Coach (30-50 Seater).',
-    icon: 'car',
-  },
-  {
-    id: 'pilgrimage-options',
-    title: 'Pilgrimage Travel Options',
-    description:
-      'Dedicated road travel services from Solapur to Akkalkot, Tuljapur, Pandharpur and Ganagapur.',
-    icon: 'landmark',
-  },
-  {
-    id: 'family-tour-services',
-    title: 'Family Tour Services',
-    description:
-      'Spacious A/c & Non A/c vehicle choices tailored for family outings and holiday plans.',
-    icon: 'users',
-  },
-  {
-    id: 'customized-requirements',
-    title: 'Customized Travel Requirements',
-    description:
-      'Flexible travel planning built around your pickup point, destination and group size.',
-    icon: 'sliders',
-  },
-  {
-    id: 'solapur-based',
-    title: 'Solapur-Based Travel Services',
-    description:
-      'Conveniently located at Soregaon, Vijapur Road in Solapur for direct local coordination.',
-    icon: 'building',
-  },
-  {
-    id: 'outstation-india',
-    title: 'Outstation Travel Across India',
-    description:
-      'Travel smoothly from Solapur to Kolhapur, Pune, Hyderabad and major destinations across India.',
-    icon: 'route',
   },
 ];
 

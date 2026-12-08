@@ -1,4 +1,5 @@
 import shivtejLogo from '@/assets/images/shivtej-logo.webp';
+import hillsSunrise from '@/assets/images/hills-sunrise.webp';
 import heroHighway from '@/assets/images/hero-highway.webp';
 import aboutRoadtrip from '@/assets/images/about-roadtrip.webp';
 
@@ -21,6 +22,7 @@ import fleetBus from '@/assets/images/fleet-bus.webp';
 
 export const SITE_MEDIA = {
   shivtejLogo,
+  hillsSunrise,
   heroHighway,
   aboutRoadtrip,
   destinations: {

@@ -8,13 +8,26 @@ export type IconKey =
   | 'shield-check'
   | 'route'
   | 'sliders'
-  | 'building';
+  | 'building'
+  | 'camera'
+  | 'award'
+  | 'heart';
+
+export type ServicePhotoKey =
+  | 'localRental'
+  | 'outstationRental'
+  | 'familyTours'
+  | 'pilgrimageTours'
+  | 'groupTransport'
+  | 'customPackages';
 
 export interface ServiceItem {
   id: string;
   title: string;
   description: string;
   icon: IconKey;
+  photoKey: ServicePhotoKey;
+  photoAlt: string;
   whatsappMessage: string;
 }
 
@@ -58,6 +71,7 @@ export type FleetImageKey =
 export interface VehicleOption {
   id: string;
   name: string;
+  badgeTitle: string;
   modelSubtitle?: string;
   imageKey: FleetImageKey;
   imageAlt: string;
@@ -91,10 +105,8 @@ export type TripTypeOption =
   | 'Outstation Travel'
   | 'Other';
 
-export interface WhyChooseItem {
-  id: string;
-  title: string;
-  description: string;
+export interface TrustHighlightItem {
+  label: string;
   icon: IconKey;
 }
 
